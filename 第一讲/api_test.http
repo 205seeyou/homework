@@ -1,0 +1,88 @@
+### API测试集合 - REST Client格式
+### 使用VS Code的REST Client扩展或直接运行
+### 分隔符: ###
+
+###############################################
+# 测试1: 获取用户列表 (GET请求)
+###############################################
+
+# @name getUserList
+GET https://jsonplaceholder.typicode.com/users HTTP/1.1
+
+### 验证点:
+### - 状态码: 200
+### - 响应时间: < 2000ms
+### - 返回数组，长度为10
+### - 包含id, name, email字段
+
+###############################################
+# 测试2: 获取单个用户 (GET请求)
+###############################################
+
+# @name getSingleUser
+GET https://jsonplaceholder.typicode.com/users/1 HTTP/1.1
+
+### 验证点:
+### - 状态码: 200
+### - 用户ID为1
+### - 包含name字段
+
+###############################################
+# 测试3: 创建新帖子 (POST请求)
+###############################################
+
+# @name createPost
+POST https://jsonplaceholder.typicode.com/posts HTTP/1.1
+Content-Type: application/json
+
+{
+    "title": "测试标题",
+    "body": "这是测试内容",
+    "userId": 1
+}
+
+### 验证点:
+### - 状态码: 201 (Created)
+### - 返回对象包含id
+### - title和body匹配请求内容
+
+###############################################
+# 测试4: 获取不存在的资源 (负面测试)
+###############################################
+
+# @name getNotFound
+GET https://jsonplaceholder.typicode.com/users/999 HTTP/1.1
+
+### 验证点:
+### - 状态码: 404 (Not Found)
+### - 响应体为空对象
+
+###############################################
+# 测试5: 更新帖子 (PUT请求)
+###############################################
+
+# @name updatePost
+PUT https://jsonplaceholder.typicode.com/posts/1 HTTP/1.1
+Content-Type: application/json
+
+{
+    "id": 1,
+    "title": "更新的标题",
+    "body": "更新的内容",
+    "userId": 1
+}
+
+### 验证点:
+### - 状态码: 200
+### - 返回更新后的对象
+
+###############################################
+# 测试6: 删除帖子 (DELETE请求)
+###############################################
+
+# @name deletePost
+DELETE https://jsonplaceholder.typicode.com/posts/1 HTTP/1.1
+
+### 验证点:
+### - 状态码: 200
+### - 成功删除资源
